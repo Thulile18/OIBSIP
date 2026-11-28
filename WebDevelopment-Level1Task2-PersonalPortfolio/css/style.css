@@ -185,6 +185,16 @@ header {
 }
 
 /* ---------- Skills grid ---------- */
+.skill-group {
+  margin-bottom: var(--space-large);
+}
+
+.skill-group h3 {
+  font-size: var(--font-size-subheading);
+  color: var(--color-primary);
+  margin-bottom: var(--space-medium);
+}
+
 .skills {
   display: flex;
   flex-wrap: wrap;
@@ -194,6 +204,9 @@ header {
 }
 
 .skill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: var(--skill-width);
   padding: var(--space-medium);
   background-color: var(--color-white);
@@ -202,6 +215,41 @@ header {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+/* ---------- Experience and education ---------- */
+.job {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-bottom: var(--space-medium);
+  padding: var(--space-large) var(--space-medium);
+  text-align: left;
+  background-color: var(--color-light);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section-light .job {
+  background-color: var(--color-white);
+}
+
+.job h3 {
+  font-size: var(--font-size-subheading);
+  color: var(--color-primary);
+}
+
+.job-date {
+  font-style: italic;
+  margin-bottom: var(--space-small);
+}
+
+.job ul {
+  padding-left: var(--space-medium);
+}
+
+.job li {
+  margin-bottom: var(--space-small);
 }
 
 /* ---------- Project cards ---------- */
@@ -269,6 +317,7 @@ header {
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   list-style: none;
   gap: var(--space-medium);
@@ -292,7 +341,7 @@ header {
 /* ---------- Mobile screens ---------- */
 @media (max-width: 600px) {
   :root {
-    --nav-height: 170px;
+    --nav-height: 200px;
     --font-size-name: 36px;
     --font-size-heading: 26px;
     --font-size-role: 20px;
