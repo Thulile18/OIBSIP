@@ -1,0 +1,290 @@
+:root {
+  --color-background: #f5f3fa;
+  --color-primary: #5e35b1;
+  --color-primary-dark: #4527a0;
+  --color-light: #ede7f6;
+  --color-border: #d1c4e9;
+  --color-text: #333333;
+  --color-muted: #616161;
+  --color-white: #ffffff;
+  --color-success: #2e7d32;
+  --color-success-light: #e8f5e9;
+  --color-edit: #1565c0;
+  --color-danger: #c62828;
+  --color-neutral: #546e7a;
+
+  --font-family: "Poppins", Arial, Helvetica, sans-serif;
+  --font-size-body: 16px;
+  --font-size-heading: 32px;
+  --font-size-subheading: 20px;
+  --font-size-small: 14px;
+  --line-height: 1.6;
+  --line-height-heading: 1.2;
+
+  --space-small: 10px;
+  --space-medium: 20px;
+  --space-large: 40px;
+
+  --app-width: 600px;
+  --button-height: 44px;
+  --button-height-small: 40px;
+  --edit-input-width: 160px;
+  --radius: 8px;
+  --border-width: 1px;
+  --bar-width: 4px;
+  --focus-width: 2px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --speed: 0.3s;
+  --pressed-opacity: 0.7;
+}
+
+/* Reset: stops elements from overlapping or growing past their width */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: var(--space-medium);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1,
+h2 {
+  line-height: var(--line-height-heading);
+}
+
+/* ---------- App card ---------- */
+.app {
+  width: 100%;
+  max-width: var(--app-width);
+  margin: 0 auto;
+  padding: var(--space-large) var(--space-medium);
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.app h1 {
+  font-size: var(--font-size-heading);
+  text-align: center;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-small);
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: var(--space-large);
+}
+
+/* ---------- Add task form ---------- */
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-small);
+}
+
+.add-row {
+  display: flex;
+  gap: var(--space-small);
+}
+
+input {
+  padding: var(--space-small);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+input:focus {
+  outline: var(--focus-width) solid var(--color-primary);
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0; /* lets the box shrink on small screens */
+}
+
+.error {
+  min-height: var(--space-medium);
+  margin-top: var(--space-small);
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  color: var(--color-danger);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  min-height: var(--button-height);
+  padding: var(--space-small) var(--space-medium);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: bold;
+  color: var(--color-white);
+  background-color: var(--color-neutral);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--speed);
+}
+
+.button:active {
+  opacity: var(--pressed-opacity);
+}
+
+.button-add {
+  background-color: var(--color-primary);
+}
+
+.button-add:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Smaller buttons inside each task */
+.task-buttons .button,
+.task-edit .button {
+  min-height: var(--button-height-small);
+  font-size: var(--font-size-small);
+}
+
+.button-complete,
+.button-save {
+  background-color: var(--color-success);
+}
+
+.button-edit {
+  background-color: var(--color-edit);
+}
+
+.button-delete {
+  background-color: var(--color-danger);
+}
+
+.button-cancel {
+  background-color: var(--color-neutral);
+}
+
+/* ---------- Lists ---------- */
+.list-section {
+  margin-top: var(--space-large);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-medium);
+  padding-bottom: var(--space-small);
+  border-bottom: var(--bar-width) solid var(--color-primary);
+}
+
+.list-header h2 {
+  font-size: var(--font-size-subheading);
+  color: var(--color-primary-dark);
+}
+
+.count {
+  padding: 0 var(--space-small);
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  color: var(--color-primary-dark);
+  background-color: var(--color-light);
+  border-radius: var(--radius);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  list-style: none;
+}
+
+/* ---------- Task items ---------- */
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  padding: var(--space-medium);
+  background-color: var(--color-light);
+  border-left: var(--bar-width) solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.task-item-done {
+  background-color: var(--color-success-light);
+  border-left-color: var(--color-success);
+}
+
+.task-text {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.task-item-done .task-text {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.task-time {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.task-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+}
+
+/* ---------- Inline editing ---------- */
+.task-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+}
+
+.edit-input {
+  flex: 1 1 var(--edit-input-width);
+  min-width: 0;
+}
+
+.edit-error {
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  color: var(--color-danger);
+}
+
+/* ---------- Empty message ---------- */
+.empty-message {
+  padding: var(--space-medium);
+  text-align: center;
+  font-style: italic;
+  color: var(--color-muted);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Mobile screens ---------- */
+@media (max-width: 600px) {
+  :root {
+    --font-size-heading: 26px;
+  }
+
+  body {
+    padding: var(--space-small);
+  }
+
+  .app {
+    padding: var(--space-medium) var(--space-small);
+  }
+}
