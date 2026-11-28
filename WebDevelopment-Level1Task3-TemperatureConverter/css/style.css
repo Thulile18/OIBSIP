@@ -113,6 +113,7 @@ select:focus {
 /* ---------- Error message ---------- */
 .error {
   min-height: var(--error-height);
+  margin-bottom: var(--space-small);
   color: var(--color-error);
   font-weight: bold;
   text-align: left;
