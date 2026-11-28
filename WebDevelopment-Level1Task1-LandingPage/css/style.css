@@ -1,20 +1,25 @@
-/* Colours, fonts and spacing are saved here once.
-   Everywhere else we use var(--name), so nothing is hardcoded. */
 :root {
   --color-primary: #2e7d32;
   --color-primary-dark: #1b5e20;
   --color-light: #f1f8e9;
   --color-text: #333333;
   --color-white: #ffffff;
+  --color-border: #cccccc;
 
   --font-family: Arial, Helvetica, sans-serif;
   --font-size-body: 16px;
   --font-size-heading: 40px;
   --font-size-large: 24px;
+  --font-size-subheading: 20px;
 
   --space-small: 10px;
   --space-medium: 20px;
   --space-large: 40px;
+
+  --hero-min-height: 400px;
+  --radius: 5px;
+  --card-width: 250px;
+  --content-width: 800px;
 }
 
 /* Reset: stops elements from overlapping or growing past their width */
@@ -22,6 +27,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -70,5 +79,137 @@ header {
   text-decoration: underline;
 }
 
+/* ---------- Hero section ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: var(--hero-min-height);
+  padding: var(--space-large) var(--space-medium);
+  background-color: var(--color-light);
+}
 
+.hero h1 {
+  font-size: var(--font-size-heading);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-medium);
+}
 
+.hero p {
+  font-size: var(--font-size-subheading);
+  margin-bottom: var(--space-large);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-small) var(--space-large);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* ---------- Content sections ---------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-large) var(--space-medium);
+}
+
+.section h2 {
+  font-size: var(--font-size-large);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-large);
+}
+
+.section-light {
+  background-color: var(--color-light);
+}
+
+/* ---------- Features cards ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-medium);
+}
+
+.card {
+  width: var(--card-width);
+  padding: var(--space-medium);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card h3 {
+  font-size: var(--font-size-subheading);
+  color: var(--color-primary);
+  margin-bottom: var(--space-small);
+}
+
+/* ---------- About section ---------- */
+.about-text {
+  max-width: var(--content-width);
+  line-height: 1.6;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-large) var(--space-medium);
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-medium);
+}
+
+.social-links a {
+  color: var(--color-white);
+}
+
+.social-links a:hover {
+  color: var(--color-light);
+}
+
+/* ---------- Mobile screens ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: var(--space-small);
+    padding: var(--space-medium);
+  }
+
+  .nav-links {
+    gap: var(--space-small);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: var(--font-size-large);
+  }
+
+  .hero p {
+    font-size: var(--font-size-body);
+  }
+
+  .card {
+    width: 100%;
+  }
+}
