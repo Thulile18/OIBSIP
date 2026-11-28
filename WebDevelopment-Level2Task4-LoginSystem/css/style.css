@@ -1,0 +1,228 @@
+:root {
+  --color-background: #e0f2f1;
+  --color-primary: #00796b;
+  --color-primary-dark: #004d40;
+  --color-border: #b2dfdb;
+  --color-text: #333333;
+  --color-muted: #616161;
+  --color-white: #ffffff;
+  --color-error: #c62828;
+  --color-error-light: #ffebee;
+  --color-success: #2e7d32;
+  --color-success-light: #e8f5e9;
+  --color-danger: #c62828;
+
+  --font-family: "Poppins", Arial, Helvetica, sans-serif;
+  --font-size-body: 16px;
+  --font-size-heading: 30px;
+  --font-size-small: 14px;
+  --line-height: 1.6;
+  --line-height-heading: 1.2;
+
+  --space-small: 10px;
+  --space-medium: 20px;
+  --space-large: 40px;
+
+  --full-height: 100vh;
+  --card-width: 420px;
+  --button-height: 48px;
+  --radius: 8px;
+  --border-width: 1px;
+  --bar-width: 4px;
+  --focus-width: 2px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --speed: 0.3s;
+  --pressed-opacity: 0.7;
+}
+
+/* Reset: stops elements from overlapping or growing past their width */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--full-height);
+  padding: var(--space-medium);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1 {
+  line-height: var(--line-height-heading);
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: 100%;
+  max-width: var(--card-width);
+  padding: var(--space-large) var(--space-medium);
+  text-align: center;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card h1 {
+  font-size: var(--font-size-heading);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-small);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin-bottom: var(--space-large);
+}
+
+/* ---------- Form ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: var(--space-medium);
+}
+
+label {
+  font-weight: bold;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-small);
+}
+
+input {
+  padding: var(--space-small);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+input:focus {
+  outline: var(--focus-width) solid var(--color-primary);
+}
+
+.hint {
+  margin-top: var(--space-small);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+/* ---------- Messages ---------- */
+.message {
+  margin-bottom: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  text-align: left;
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  border-radius: var(--radius);
+}
+
+.message-error {
+  color: var(--color-error);
+  background-color: var(--color-error-light);
+  border-left: var(--bar-width) solid var(--color-error);
+}
+
+.message-success {
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+  border-left: var(--bar-width) solid var(--color-success);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  width: 100%;
+  min-height: var(--button-height);
+  padding: var(--space-small);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: bold;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--speed);
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.button:active {
+  opacity: var(--pressed-opacity);
+}
+
+.button-logout {
+  background-color: var(--color-danger);
+}
+
+.button-logout:hover {
+  background-color: var(--color-danger);
+}
+
+/* ---------- Links under the form ---------- */
+.switch-text {
+  margin-top: var(--space-large);
+}
+
+.switch-text a {
+  font-weight: bold;
+  color: var(--color-primary-dark);
+}
+
+/* ---------- Dashboard ---------- */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  margin-bottom: var(--space-large);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  text-align: left;
+  background-color: var(--color-background);
+  border-left: var(--bar-width) solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.info-label {
+  font-weight: bold;
+}
+
+.info-value {
+  color: var(--color-primary-dark);
+  font-weight: bold;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Hidden (keep this at the bottom so it wins) ---------- */
+.hidden {
+  display: none;
+}
+
+/* ---------- Mobile screens ---------- */
+@media (max-width: 600px) {
+  :root {
+    --font-size-heading: 26px;
+  }
+
+  body {
+    padding: var(--space-small);
+  }
+}
