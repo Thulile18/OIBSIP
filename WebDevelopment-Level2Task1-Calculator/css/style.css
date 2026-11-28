@@ -1,0 +1,162 @@
+:root {
+  --color-page-background: #eceff1;
+  --color-calculator: #263238;
+  --color-display: #11181c;
+  --color-number: #37474f;
+  --color-operator: #ffa000;
+  --color-clear: #c62828;
+  --color-backspace: #546e7a;
+  --color-equals: #2e7d32;
+  --color-white: #ffffff;
+  --color-dark-text: #263238;
+  --color-muted: #b0bec5;
+  --color-error: #ff8a80;
+
+  --font-family: "Poppins", Arial, Helvetica, sans-serif;
+  --font-size-button: 24px;
+  --font-size-display: 40px;
+  --font-size-expression: 18px;
+  --font-size-error: 24px;
+  --line-height: 1.2;
+
+  --space-small: 10px;
+  --space-medium: 20px;
+
+  --full-height: 100vh;
+  --calculator-width: 360px;
+  --button-height: 64px;
+  --display-height: 130px;
+  --expression-height: 28px;
+  --columns: 4;
+  --span-double: 2;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --pressed-opacity: 0.7;
+}
+
+/* Reset: stops elements from overlapping or growing past their width */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--full-height);
+  padding: var(--space-medium);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  background-color: var(--color-page-background);
+}
+
+/* ---------- Calculator body ---------- */
+.calculator {
+  width: 100%;
+  max-width: var(--calculator-width);
+  padding: var(--space-medium);
+  background-color: var(--color-calculator);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Display screen ---------- */
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: var(--display-height);
+  margin-bottom: var(--space-medium);
+  padding: var(--space-medium);
+  background-color: var(--color-display);
+  border-radius: var(--radius);
+}
+
+.expression {
+  min-height: var(--expression-height);
+  font-size: var(--font-size-expression);
+  color: var(--color-muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.screen {
+  font-size: var(--font-size-display);
+  font-weight: bold;
+  color: var(--color-white);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.screen-error {
+  font-size: var(--font-size-error);
+  color: var(--color-error);
+}
+
+/* ---------- Buttons (CSS Grid) ---------- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--space-small);
+}
+
+.button {
+  min-height: var(--button-height);
+  font-family: var(--font-family);
+  font-size: var(--font-size-button);
+  font-weight: bold;
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button:active {
+  opacity: var(--pressed-opacity);
+}
+
+.button-number {
+  background-color: var(--color-number);
+}
+
+.button-operator {
+  background-color: var(--color-operator);
+  color: var(--color-dark-text);
+}
+
+.button-clear {
+  background-color: var(--color-clear);
+}
+
+.button-backspace {
+  background-color: var(--color-backspace);
+}
+
+.button-equals {
+  grid-row: span var(--span-double);
+  background-color: var(--color-equals);
+}
+
+.button-zero {
+  grid-column: span var(--span-double);
+}
+
+/* ---------- Mobile screens ---------- */
+@media (max-width: 600px) {
+  :root {
+    --button-height: 58px;
+    --font-size-display: 34px;
+  }
+
+  body {
+    padding: var(--space-small);
+  }
+
+  .calculator {
+    padding: var(--space-small);
+  }
+}
