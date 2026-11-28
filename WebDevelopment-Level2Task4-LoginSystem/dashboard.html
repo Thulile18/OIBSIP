@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+  <!-- This page stays hidden until the script confirms you are logged in -->
+  <main id="dashboard" class="card hidden">
+    <h1>Welcome, <span id="username-display"></span>!</h1>
+    <p class="subtitle">You are logged in. This page is protected and can only be seen after you log in.</p>
+
+    <div class="info-list">
+      <div class="info-row">
+        <span class="info-label">Username</span>
+        <span id="info-username" class="info-value"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Member since</span>
+        <span id="member-since" class="info-value"></span>
+      </div>
+    </div>
+
+    <button type="button" id="logout-button" class="button button-logout">Logout</button>
+  </main>
+
+  <script src="js/script.js?v=1"></script>
+
+</body>
+</html>
