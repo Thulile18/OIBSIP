@@ -1,0 +1,31 @@
+/* Colours, fonts and spacing are saved here once.
+   Everywhere else we use var(--name), so nothing is hardcoded. */
+:root {
+  --color-primary: #2e7d32;
+  --color-primary-dark: #1b5e20;
+  --color-light: #f1f8e9;
+  --color-text: #333333;
+  --color-white: #ffffff;
+
+  --font-family: Arial, Helvetica, sans-serif;
+  --font-size-body: 16px;
+  --font-size-heading: 40px;
+
+  --space-small: 10px;
+  --space-medium: 20px;
+  --space-large: 40px;
+}
+
+/* Reset: stops elements from overlapping or growing past their width */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+}
