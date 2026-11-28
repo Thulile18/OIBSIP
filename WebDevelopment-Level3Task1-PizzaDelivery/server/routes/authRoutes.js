@@ -98,6 +98,32 @@ router.get("/verify-email/:token", async (req, res) => {
   res.json({ message: "Email verified! You can now log in." });
 });
 
+// ---------- Send the verification email again ----------
+router.post("/resend-verification", async (req, res) => {
+  const { email } = req.body;
+
+  if (email) {
+    const user = await User.findOne({ email: cleanEmail(email), role: ROLE_USER });
+
+    if (user && !user.isVerified) {
+      const token = createToken();
+      user.verifyTokenHash = hashToken(token);
+      user.verifyTokenExpires = Date.now() + VERIFY_TOKEN_HOURS * MS_PER_HOUR;
+      await user.save();
+
+      const link = process.env.CLIENT_URL + "/verify-email/" + token;
+      await sendEmail(
+        user.email,
+        "Verify your email",
+        "Hi " + user.name + ",\n\nHere is a new link to verify your email:\n" + link
+      );
+    }
+  }
+
+  // The same answer whether or not the account exists
+  res.json({ message: "If that account needs verifying, a new link has been sent." });
+});
+
 // ---------- Login (one function for users and for the admin) ----------
 async function login(req, res, requiredRole) {
   const { email, password } = req.body;
