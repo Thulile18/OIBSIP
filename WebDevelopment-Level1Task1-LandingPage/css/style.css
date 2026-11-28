@@ -113,6 +113,7 @@ header {
 
 .hero h1 {
   font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
   margin-bottom: var(--space-medium);
 }
 
