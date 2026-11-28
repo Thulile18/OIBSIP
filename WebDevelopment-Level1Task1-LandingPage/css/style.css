@@ -14,6 +14,7 @@
   --font-size-subheading: 20px;
   --font-size-icon: 40px;
   --line-height: 1.6;
+  --line-height-heading: 1.2;
 
   --space-small: 10px;
   --space-medium: 20px;
@@ -49,6 +50,12 @@ body {
   line-height: var(--line-height);
   color: var(--color-text);
   background-color: var(--color-white);
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-heading);
 }
 
 /* ---------- Navigation bar ---------- */
@@ -224,7 +231,7 @@ header {
 /* ---------- Mobile screens ---------- */
 @media (max-width: 600px) {
   :root {
-    --nav-height: 150px;
+    --nav-height: 170px;
     --font-size-heading: 30px;
     --space-xlarge: 50px;
   }
