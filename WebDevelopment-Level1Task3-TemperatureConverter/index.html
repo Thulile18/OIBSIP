@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+  <main class="converter">
+    <h1>Temperature Converter</h1>
+    <p class="subtitle">Convert between Celsius, Fahrenheit and Kelvin.</p>
+
+    <div class="field">
+      <label for="temperature">Temperature</label>
+      <input type="text" id="temperature" placeholder="For example 25 or -3.5" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="unit">Convert from</label>
+      <select id="unit">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <p id="error" class="error" role="alert"></p>
+
+    <button id="convert-button" class="button">Convert</button>
+
+    <h2>Results</h2>
+    <div class="results">
+      <div class="result-box">
+        <span class="result-label">Celsius</span>
+        <span id="result-celsius" class="result-value">--</span>
+      </div>
+      <div class="result-box">
+        <span class="result-label">Fahrenheit</span>
+        <span id="result-fahrenheit" class="result-value">--</span>
+      </div>
+      <div class="result-box">
+        <span class="result-label">Kelvin</span>
+        <span id="result-kelvin" class="result-value">--</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/script.js?v=1"></script>
+
+</body>
+</html>
