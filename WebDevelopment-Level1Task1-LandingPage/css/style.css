@@ -10,6 +10,7 @@
   --font-family: Arial, Helvetica, sans-serif;
   --font-size-body: 16px;
   --font-size-heading: 40px;
+  --font-size-large: 24px;
 
   --space-small: 10px;
   --space-medium: 20px;
@@ -29,3 +30,45 @@ body {
   color: var(--color-text);
   background-color: var(--color-white);
 }
+
+/* ---------- Navigation bar ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-medium) var(--space-large);
+  background-color: var(--color-primary);
+}
+
+.logo {
+  color: var(--color-white);
+  font-size: var(--font-size-large);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-medium);
+}
+
+.nav-links a {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--color-light);
+  text-decoration: underline;
+}
+
+
+
