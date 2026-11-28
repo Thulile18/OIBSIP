@@ -11,8 +11,8 @@ const { startStockJob } = require("./jobs/stockJob");
 const { DEFAULT_PORT } = require("./constants");
 
 // Stop early if the important settings are missing
-if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-  console.log("Please create a .env file (copy .env.example) and fill in MONGO_URI and JWT_SECRET.");
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET || !process.env.JWT_EXPIRES || !process.env.CLIENT_URL) {
+  console.log("Please create a .env file (copy .env.example) and fill in MONGO_URI, JWT_SECRET, JWT_EXPIRES and CLIENT_URL.");
   process.exit(1);
 }
 
