@@ -49,6 +49,11 @@ const VARIETIES = [
 ];
 
 async function seed() {
+  if (!process.env.MONGO_URI || !process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    console.log("Please set MONGO_URI, ADMIN_EMAIL and ADMIN_PASSWORD in your .env file.");
+    process.exit(1);
+  }
+
   await mongoose.connect(process.env.MONGO_URI);
 
   // 1. The admin account
