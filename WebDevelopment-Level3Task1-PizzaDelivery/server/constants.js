@@ -1,4 +1,3 @@
-// Values saved once, so the rest of the code has no hardcoded numbers
 module.exports = {
   DEFAULT_PORT: 5000,
 
