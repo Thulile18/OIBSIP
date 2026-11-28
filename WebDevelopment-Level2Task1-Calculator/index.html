@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+  <main class="calculator">
+
+    <div class="display">
+      <p id="expression" class="expression"></p>
+      <p id="screen" class="screen">0</p>
+    </div>
+
+    <div class="buttons">
+      <button type="button" id="clear-button" class="button button-clear">C</button>
+      <button type="button" id="backspace-button" class="button button-backspace" aria-label="Backspace">DEL</button>
+      <button type="button" class="button button-operator" data-operator="/" aria-label="Divide">÷</button>
+      <button type="button" class="button button-operator" data-operator="*" aria-label="Multiply">×</button>
+
+      <button type="button" class="button button-number" data-number="7">7</button>
+      <button type="button" class="button button-number" data-number="8">8</button>
+      <button type="button" class="button button-number" data-number="9">9</button>
+      <button type="button" class="button button-operator" data-operator="-" aria-label="Subtract">−</button>
+
+      <button type="button" class="button button-number" data-number="4">4</button>
+      <button type="button" class="button button-number" data-number="5">5</button>
+      <button type="button" class="button button-number" data-number="6">6</button>
+      <button type="button" class="button button-operator" data-operator="+" aria-label="Add">+</button>
+
+      <button type="button" class="button button-number" data-number="1">1</button>
+      <button type="button" class="button button-number" data-number="2">2</button>
+      <button type="button" class="button button-number" data-number="3">3</button>
+      <button type="button" id="equals-button" class="button button-equals" aria-label="Equals">=</button>
+
+      <button type="button" class="button button-number button-zero" data-number="0">0</button>
+      <button type="button" id="decimal-button" class="button button-number" aria-label="Decimal point">.</button>
+    </div>
+
+  </main>
+
+  <script src="js/script.js?v=1"></script>
+
+</body>
+</html>
